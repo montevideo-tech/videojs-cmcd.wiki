@@ -5,7 +5,7 @@
 |--|--|--|--|--|--|
 |Buffer length|bl|CMCD-Request|Integer milliseconds | | |
 |Deadline|dl|CMCD-Request|Integer milliseconds| | |
-|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| | |
+|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)|| |
 |Next object request|nor|CMCD-Request|String | | |
 |Next range request|nrr|CMCD-Request|String of the form "- "| | |
 |Startup|su|CMCD-Request|Boolean| | |
@@ -15,9 +15,9 @@
 |Top bitrate|tb|CMCD-Object|Integer Kbps| | |
 |Buffer starvation|bs|CMCD-Status|Boolean | | |
 |Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | | |
-|Content ID|cid|CMCD-Session|String | | |
-|Playback rate|pr|CMCD-Session|Decimal| | |
-|Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| | |
-|Session ID|sid|CMCD-Session|String| | |
-|Stream type|st|CMCD-Session|Token - one of [v,l]| | |
-|CMCD version|v|CMCD-Session|Integer | | |
+|Content ID|cid|CMCD-Session|String | |Difficult |
+|Playback rate|pr|CMCD-Session|Decimal| |Easy|
+|Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| | Easy|
+|Session ID|sid|CMCD-Session|String| |Difficult |
+|Stream type|st|CMCD-Session|Token - one of [v,l]| | Difficult |
+|CMCD version|v|CMCD-Session|Integer | |Easy|
