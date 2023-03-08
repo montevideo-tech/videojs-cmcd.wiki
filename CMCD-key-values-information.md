@@ -20,4 +20,4 @@
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| | Easy|
 |Session ID|sid|CMCD-Session|String| |Difficult |
 |Stream type|st|CMCD-Session|Token - one of [v,l]| | Difficult |
-|CMCD version|v|CMCD-Session|Integer | |Easy|
+|CMCD version|v|CMCD-Session|Integer |Nowadays is only one version available |Easy|
