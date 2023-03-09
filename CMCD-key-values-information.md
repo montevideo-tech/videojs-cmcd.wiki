@@ -7,7 +7,7 @@
 |Deadline|dl|CMCD-Request|Integer milliseconds| | |
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)|| |
 |Next object request|nor|CMCD-Request|String | | |
-|Next range request|nrr|CMCD-Request|String of the form "<range-start>-<range-end>"| | |
+|Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"| | |
 |Startup|su|CMCD-Request|Boolean| | |
 |Encoded bitrate|br|CMCD-Object|Integer kbps | | |
 |Object duration|d|CMCD-Object|Integer milliseconds | | |
