@@ -5,7 +5,7 @@
 |--|--|--|--|--|--|--|
 |Buffer length|bl|CMCD-Request|Integer milliseconds | | |
 |Deadline|dl|CMCD-Request|Integer milliseconds| | |
-|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| "player.tech_.vhs.systemBandwidth" attribute | Easy | change the unit of systemBandwidth from bits to kbps
+|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| "player.tech_.vhs.systemBandwidth" property | Easy | change the unit of systemBandwidth from bits to kbps
 |Next object request|nor|CMCD-Request|String | | |
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"| | |
 |Startup|su|CMCD-Request|Boolean| | |
