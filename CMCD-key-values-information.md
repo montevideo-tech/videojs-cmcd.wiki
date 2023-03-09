@@ -15,9 +15,9 @@
 |Top bitrate|tb|CMCD-Object|Integer Kbps| | |
 |Buffer starvation|bs|CMCD-Status|Boolean | | |
 |Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | | |
-|Content ID|cid|CMCD-Session|String | We use a hash function in case that the cid is not specified |Difficult |
-|Playback rate|pr|CMCD-Session|Decimal| We have to access the "playBackRate()" method of the player |Easy|
-|Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| We have to access the "currentType()" method of the player | Easy|
-|Session ID|sid|CMCD-Session|String| We use a function that create an universally unique identifiers (UUID) in case that the sid is not specified|Difficult |
-|Stream type|st|CMCD-Session|Token - one of [v,l]| We look the property "duration" of the player. If it is infinty it is live, otherwise is VOD  | Difficult |
-|CMCD version|v|CMCD-Session|Integer |Nowadays is only one version available |Easy|
+|Content ID|cid|CMCD-Session|String | If not specified it will be a hash of the MPD url |Difficult |
+|Playback rate|pr|CMCD-Session|Decimal| Invoke the "playBackRate()" method of the player |Easy|
+|Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| Invoke  the "currentType()" method of the player | Easy|
+|Session ID|sid|CMCD-Session|String| If not specified it will be a a function that create an universally unique identifiers (UUID)|Difficult |
+|Stream type|st|CMCD-Session|Token - one of [v,l]| If the player's "duration" property is infinite then it's live, otherwise it's VOD  | Difficult |
+|CMCD version|v|CMCD-Session|Integer |Currently there is only one version available which is version 1|Easy|
