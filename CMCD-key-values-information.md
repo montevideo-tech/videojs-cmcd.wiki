@@ -5,12 +5,12 @@
 |--|--|--|--|--|--|--|--|
 |Buffer length|bl|CMCD-Request|Integer milliseconds | in tech() buffered().length, buffered().end(param) and currentTime() properties | Use the last saved segment index as a parameter that receives the end() method, and with the result, subtract it from the current time position of the player | difficult | |
 |Deadline|dl|CMCD-Request|Integer milliseconds| "player.playbackRate()" method and buffer length calculation | (bufferLength / playbackRate) * 1000 | Difficult |  
-|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| "player.tech_.vhs.systemBandwidth" property | change the unit of systemBandwidth from bits to kbps | Easy |  |
-|Next object request|nor|CMCD-Request|String | in vhs, playlists.media_.segments property | Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri | Difficult |  |
+|Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| in tech, vhs.systemBandwidth property | change the unit of systemBandwidth from bits to kbps | Easy |  |
+|Next object request|nor|CMCD-Request|String | in vhs, playlists.media, segments property | Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri | Difficult |  |
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"| | |  |  
 |Startup|su|CMCD-Request|Boolean| 'loadedmetadata' and 'waiting' events | Use the events to identify "due to startup" and "seeking" moments. Set the key without a value. Debt: find a method to identify "recovery after a buffer-empty event" | difficult |  
 |Encoded bitrate|br|CMCD-Object|Integer kbps | in vhs, playlists.media_.attributes.BANDWIDTH property | The result will be given in bits per second, divide it by a 1000 so it's in Kilobits | Difficult | No
-|Object duration|d|CMCD-Object|Integer milliseconds | in vhs playlists.media_.segments[].duration property|Indicate the number of the requested segment between the "[]" characters. The result will be given in seconds, multiply it by a 1000 so it's in milliseconds | Difficult | No
+|Object duration|d|CMCD-Object|Integer milliseconds | in vhs playlists.media, segments[].duration property|Indicate the number of the requested segment between the "[]" characters. The result will be given in seconds, multiply it by a 1000 so it's in milliseconds | Difficult | No
 |Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Trim format from the requested object URL after the last "." | Compare it to all posible media files and .m3u8 | Difficult | No
 |Top bitrate|tb|CMCD-Object|Integer Kbps| The highest bandwidth possible in the manifest or playlists | Iterate all the bandwidth's from the manifest and compare them | Difficult | No
 |Buffer starvation|bs|CMCD-Status|Boolean |  |  |  | No
