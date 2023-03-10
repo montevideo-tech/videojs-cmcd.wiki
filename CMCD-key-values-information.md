@@ -3,7 +3,7 @@
 
 |Description|Key Name|Header Name|Type and Unit|How to obtain it's value|Comments and calculation|Easy / Diff|Implemented
 |--|--|--|--|--|--|--|--|
-|Buffer length|bl|CMCD-Request|Integer milliseconds | in tech() buffered().length, buffered().end(param) and currentTime() properties | Use the last saved segment index as a parameter that receives the end() method, and with the result, subtract it from the current time position of the player | Diff | | No
+|Buffer length|bl|CMCD-Request|Integer milliseconds | in tech() buffered().length, buffered().end(param) and currentTime() properties | Use the last saved segment index as a parameter that receives the end() method, and with the result, subtract it from the current time position of the player | Diff | No
 |Deadline|dl|CMCD-Request|Integer milliseconds| "player.playbackRate()" method and buffer length calculation | (bufferLength / playbackRate) * 1000 | Diff | No
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| in tech, vhs.systemBandwidth property | change the unit of systemBandwidth from bits to kbps | Easy | No
 |Next object request|nor|CMCD-Request|String | in vhs, playlists.media, segments property | Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri | Diff | No
@@ -20,4 +20,4 @@
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| "player.currentType()" method | e.g. 'application/x-mpegURL' is dash ('d') | Easy | No
 |Session ID|sid|CMCD-Session|String| A function that create an universally unique identifiers (UUID)| crypto.randomUUID() | Easy | No
 |Stream type|st|CMCD-Session|Token - one of [v,l]| if "player.duration()" is infinite then it's live, otherwise it's VOD  |  | Easy | No
-|CMCD version|v|CMCD-Session|Integer |Currently there is only one version available which is version 1 | Ommited according to CTA-5004 specs | Easy |
+|CMCD version|v|CMCD-Session|Integer |Currently there is only one version available which is version 1 | Ommited according to CTA-5004 specs | Easy | Yes :)
