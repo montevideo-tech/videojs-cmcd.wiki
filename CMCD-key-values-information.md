@@ -9,12 +9,12 @@
 |Next object request|nor|CMCD-Request|String |  | |  |  
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"| | |  |  
 |Startup|su|CMCD-Request|Boolean|  |  |  |  
-|Encoded bitrate|br|CMCD-Object|Integer kbps | player.tech_.vhs.playlists.media_.attributes.BANDWIDTH property | The result will be given in bits per second, divide it by a 1000 so it's in Kilobits | Difficult |
-|Object duration|d|CMCD-Object|Integer milliseconds | player.tech_.vhs.playlists.media_.segments[].duration property|Indicate the number of the requested segment between the "[]" characters. The result will be given in seconds, multiply it by a 1000 so it's in milliseconds | Difficult |
-|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Trim format from the requested object URL after the last "." | Compare it to all posible media files and .m3u8 | Difficult |  
-|Top bitrate|tb|CMCD-Object|Integer Kbps| The highest bandwidth possible in the manifest or playlist |  | Difficult | 
-|Buffer starvation|bs|CMCD-Status|Boolean |  |  |  |  
-|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | | |  |  
+|Encoded bitrate|br|CMCD-Object|Integer kbps | player.tech_.vhs.playlists.media_.attributes.BANDWIDTH property | The result will be given in bits per second, divide it by a 1000 so it's in Kilobits | Difficult | No
+|Object duration|d|CMCD-Object|Integer milliseconds | player.tech_.vhs.playlists.media_.segments[].duration property|Indicate the number of the requested segment between the "[]" characters. The result will be given in seconds, multiply it by a 1000 so it's in milliseconds | Difficult | No
+|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Trim format from the requested object URL after the last "." | Compare it to all posible media files and .m3u8 | Difficult | No
+|Top bitrate|tb|CMCD-Object|Integer Kbps| The highest bandwidth possible in the manifest or playlist |  | Difficult | No
+|Buffer starvation|bs|CMCD-Status|Boolean |  |  |  | No
+|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | | |  | No 
 |Content ID|cid|CMCD-Session|String | If not specified it will be a hash of the MPD/M3U8 URL|Same decision was made on dash.js plugin |Difficult|  
 |Playback rate|pr|CMCD-Session|Decimal| "player.playbackRate()" method | |Easy|
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| "player.currentType()" method | e.g. 'application/x-mpegURL' is dash ('d') | Easy |  
