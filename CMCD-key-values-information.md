@@ -3,21 +3,21 @@
 
 |Description|Key Name|Header Name|Type and Unit|How to obtain it's value|Comments and calculation|Easy / Diff|Implemented
 |--|--|--|--|--|--|--|--|
+|Encoded bitrate|br|CMCD-Object|Integer kbps | in vhs, playlists.media, attributes.BANDWIDTH property | Change the unit of BANDWIDTH from bps to kbps (/1000) | Diff | No
 |Buffer length|bl|CMCD-Request|Integer milliseconds | in tech() buffered().length, buffered().end(index) and currentTime() properties | Use the last saved segment index as a parameter that receives the end() method, and with the result, subtract it from the current time position of the player | Diff | No
+|Buffer starvation|bs|CMCD-Status|Boolean | Unknown | Investigation not a priority now | Diff | No
+|Content ID|cid|CMCD-Session|String | If not specified it will be a hash of the MPD/M3U8 URL| This idea is implemented on dash.js plugin |Diff| No
+|Object duration|d|CMCD-Object|Integer milliseconds | in vhs playlists.media, segments[index].duration property|Use the segment index. * 1000 to convert to milliseconds | Diff | No
 |Deadline|dl|CMCD-Request|Integer milliseconds| "player.playbackRate()" method | (bufferLength / playbackRate) * 1000, bufferLength as obtained in bl key | Diff | No
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| in tech, vhs.systemBandwidth property | change the unit of systemBandwidth from bps to kbps (/1000) | Easy | No
 |Next object request|nor|CMCD-Request|String | in vhs, playlists.media, segments property | For VOD: Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri Note: does not work in Live streams | Diff | No
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"|Unknown || Diff | No 
-|Startup|su|CMCD-Request|Boolean| 'loadedmetadata' and 'waiting' events | Debt: find a method to identify "recovery after a buffer-empty event" | Diff | No  
-|Encoded bitrate|br|CMCD-Object|Integer kbps | in vhs, playlists.media, attributes.BANDWIDTH property | Change the unit of BANDWIDTH from bps to kbps (/1000) | Diff | No
-|Object duration|d|CMCD-Object|Integer milliseconds | in vhs playlists.media, segments[index].duration property|Use the segment index. * 1000 to convert to milliseconds | Diff | No
 |Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Use the request uri file extension (.m3u8, .ts, etc.) ??? | Have to investigate what other implementations do| Diff | No
-|Top bitrate|tb|CMCD-Object|Integer Kbps| Extract highest bandwidth possible in the manifest??? | Have to investigate what other implementations do | Diff | No
-|Buffer starvation|bs|CMCD-Status|Boolean | Unknown | Investigation not a priority now | Diff | No
-|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | Unknown |Investigation not a priority now | Diff | No 
-|Content ID|cid|CMCD-Session|String | If not specified it will be a hash of the MPD/M3U8 URL| This idea is implemented on dash.js plugin |Diff| No
 |Playback rate|pr|CMCD-Session|Decimal| "player.playbackRate()" method | |Easy| No
+|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | Unknown |Investigation not a priority now | Diff | No 
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| "player.currentType()" method | e.g. 'application/x-mpegURL' is dash ('d') | Easy | No
 |Session ID|sid|CMCD-Session|String| A function that create an universally unique identifiers (UUID)| We use crypto.randomUUID(), have to check what other implementations do | Easy | No
 |Stream type|st|CMCD-Session|Token - one of [v,l]| if "player.duration()" is infinite then it's live, otherwise it's VOD  |  | Easy | No
+|Startup|su|CMCD-Request|Boolean| 'loadedmetadata' and 'waiting' events | Debt: find a method to identify "recovery after a buffer-empty event" | Diff | No  
+|Top bitrate|tb|CMCD-Object|Integer Kbps| Extract highest bandwidth possible in the manifest??? | Have to investigate what other implementations do | Diff | No
 |CMCD version|v|CMCD-Session|Integer |Currently there is only one version available which is version 1 | Ommited according to CTA-5004 specs | Easy | Yes :)
