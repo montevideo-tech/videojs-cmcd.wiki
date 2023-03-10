@@ -3,7 +3,7 @@
 
 |Description|Key Name|Header Name|Type and Unit|How to obtain it's value|Comments and calculation|Difficulty|Implemented
 |--|--|--|--|--|--|--|--|
-|Buffer length|bl|CMCD-Request|Integer milliseconds | this.player.tech().buffered().length, this.player.tech().buffered().end(param) and this.player.tech().currentTime() properties | Use the last saved segment as a parameter that receives the end() method and with the result subtract the current time position of the player | difficult | |
+|Buffer length|bl|CMCD-Request|Integer milliseconds | this.player.tech().buffered().length, this.player.tech().buffered().end(param) and this.player.tech().currentTime() properties | Use the last saved segment as a parameter that receives the end() method, and with the result, subtract it with the current time position of the player | difficult | |
 |Deadline|dl|CMCD-Request|Integer milliseconds| "player.playbackRate()" method and buffer length calculation | (bufferLength / playbackRate) * 1000 | Difficult |  
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| "player.tech_.vhs.systemBandwidth" property | change the unit of systemBandwidth from bits to kbps | Easy |  |
 |Next object request|nor|CMCD-Request|String |  | |  |  
