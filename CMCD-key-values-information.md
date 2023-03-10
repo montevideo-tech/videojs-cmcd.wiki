@@ -6,7 +6,7 @@
 |Buffer length|bl|CMCD-Request|Integer milliseconds | this.player.tech().buffered().length, this.player.tech().buffered().end(param) and this.player.tech().currentTime() properties | Use the last saved segment index as a parameter that receives the end() method, and with the result, subtract it with the current time position of the player | difficult | |
 |Deadline|dl|CMCD-Request|Integer milliseconds| "player.playbackRate()" method and buffer length calculation | (bufferLength / playbackRate) * 1000 | Difficult |  
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| "player.tech_.vhs.systemBandwidth" property | change the unit of systemBandwidth from bits to kbps | Easy |  |
-|Next object request|nor|CMCD-Request|String |  | |  |  
+|Next object request|nor|CMCD-Request|String | player.tech_.vhs.playlists.media_.segments property | Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri | Diffucult |  |
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"| | |  |  
 |Startup|su|CMCD-Request|Boolean|  |  |  |  
 |Encoded bitrate|br|CMCD-Object|Integer kbps | player.tech_.vhs.playlists.media_.attributes.BANDWIDTH property | The result will be given in bits per second, divide it by a 1000 so it's in Kilobits | Difficult | No
