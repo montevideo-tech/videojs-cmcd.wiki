@@ -12,12 +12,12 @@
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| in tech, vhs.systemBandwidth property | change the unit of systemBandwidth from bps to kbps (/1000) | Easy | Yes
 |Next object request|nor|CMCD-Request|String | in vhs, playlists.media, segments property | For VOD: Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri Note: does not work in Live streams | Diff | Yes (no Live Streams)
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"|Unknown || Diff | No 
-|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Use the request uri file extension (.m3u8, .ts, etc.) ??? | Have to investigate what other implementations do| Diff | No
+|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Use the request uri file extension (.m3u8, .ts, etc.) | it will not be implemented for the first release | Diff | No
 |Playback rate|pr|CMCD-Session|Decimal| "player.playbackRate()" method | |Easy| Yes
-|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | Unknown |Investigation not a priority now | Diff | No 
+|Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | Unknown | it will not be implemented for the first release | Diff | No 
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| "player.currentType()" method | VideoJS does not support smooth streaming | Easy | Yes
 |Session ID|sid|CMCD-Session|String| A function that create an universally unique identifiers (UUID)| We use crypto.randomUUID(), have to check what other implementations do | Easy | Yes
 |Stream type|st|CMCD-Session|Token - one of [v,l]| if "player.duration()" is infinite then it's live, otherwise it's VOD  |  | Easy | Yes
 |Startup|su|CMCD-Request|Boolean| 'loadedmetadata' and 'waiting' events | Debt: find a method to identify "recovery after a buffer-empty event" | Diff | Yes  
-|Top bitrate|tb|CMCD-Object|Integer Kbps| Extract highest bandwidth possible in the manifest??? | Have to investigate what other implementations do | Diff | Yes
+|Top bitrate|tb|CMCD-Object|Integer Kbps| Extract highest bandwidth possible in the manifest | Have to investigate what other implementations do | Diff | Yes
 |CMCD version|v|CMCD-Session|Integer |Currently there is only one version available which is version 1 | Ommited according to CTA-5004 specs | Easy | Yes :)
