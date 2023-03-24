@@ -12,7 +12,7 @@
 |Measured throughput|mtp|CMCD-Request|Integer kilobits per second (kbps)| in tech, vhs.systemBandwidth property | change the unit of systemBandwidth from bps to kbps (/1000) | Easy | Yes
 |Next object request|nor|CMCD-Request|String | in vhs, playlists.media, segments property | For VOD: Use the property to find the segment that is being requested and keep the next one. The relative path is in segments[i].uri Note: does not work in Live streams | Diff | Yes (no Live Streams)
 |Next range request|nrr|CMCD-Request|String of the form "\<range-start>-<range-end\>"|Unknown || Diff | No 
-|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Use the request uri file extension (.m3u8, .ts, etc.) | it will not be implemented for the first release | Diff | No
+|Object type|ot|CMCD-Object|Token - one of [m, a,v,av,i,c,tt,k,o]| Use the request uri file extension (.m3u8, .ts, etc.) | This implementation is temporary for the first Version of the PlugIn | Diff | Yes
 |Playback rate|pr|CMCD-Session|Decimal| "player.playbackRate()" method | |Easy| Yes
 |Requested maximum throughput|rtp|CMCD-Status|Integer kilobits per second (kbps) | Unknown | it will not be implemented for the first release | Diff | No 
 |Streaming format|sf|CMCD-Session|Token - one of [d,h,s,o]| "player.currentType()" method | VideoJS does not support smooth streaming | Easy | Yes
